@@ -1,0 +1,114 @@
+server:
+  port: ${PORT:8090}
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            response-timeout: 120s
+          routes:
+            - id: users
+              uri: ${USER_SERVICE_URL:http://localhost:8091}
+              predicates:
+                - Path=/api/users/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: user-service
+                    fallbackUri: forward:/fallback/user-service
+            - id: catalog
+              uri: ${CATALOG_SERVICE_URL:http://localhost:8092}
+              predicates:
+                - Path=/api/artists/**,/api/albums/**,/api/tracks/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: catalog-service
+                    fallbackUri: forward:/fallback/catalog-service
+            - id: playlists
+              uri: ${PLAYLIST_SERVICE_URL:http://localhost:8093}
+              predicates:
+                - Path=/api/playlists/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: playlist-service
+                    fallbackUri: forward:/fallback/playlist-service
+            - id: streaming
+              uri: ${STREAMING_SERVICE_URL:http://localhost:8094}
+              predicates:
+                - Path=/api/stream/**
+              filters:
+                - name: CircuitBreaker
+                  args:
+                    name: streaming-service
+                    fallbackUri: forward:/fallback/streaming-service
+            - id: user-service-docs
+              uri: ${USER_SERVICE_URL:http://localhost:8091}
+              predicates:
+                - Path=/user-service/v3/api-docs
+              filters:
+                - RewritePath=/user-service/(?<path>.*), /$\{path}
+            - id: catalog-service-docs
+              uri: ${CATALOG_SERVICE_URL:http://localhost:8092}
+              predicates:
+                - Path=/catalog-service/v3/api-docs
+              filters:
+                - RewritePath=/catalog-service/(?<path>.*), /$\{path}
+            - id: playlist-service-docs
+              uri: ${PLAYLIST_SERVICE_URL:http://localhost:8093}
+              predicates:
+                - Path=/playlist-service/v3/api-docs
+              filters:
+                - RewritePath=/playlist-service/(?<path>.*), /$\{path}
+            - id: streaming-service-docs
+              uri: ${STREAMING_SERVICE_URL:http://localhost:8094}
+              predicates:
+                - Path=/streaming-service/v3/api-docs
+              filters:
+                - RewritePath=/streaming-service/(?<path>.*), /$\{path}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,gateway
+  endpoint:
+    health:
+      show-details: always
+    gateway:
+      access: read_only
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: user-service
+        url: /user-service/v3/api-docs
+      - name: catalog-service
+        url: /catalog-service/v3/api-docs
+      - name: playlist-service
+        url: /playlist-service/v3/api-docs
+      - name: streaming-service
+        url: /streaming-service/v3/api-docs
+  api-docs:
+    path: /v3/api-docs
+
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeoutDuration: 120s
+    instances:
+      user-service:
+        baseConfig: default
+      catalog-service:
+        baseConfig: default
+      playlist-service:
+        baseConfig: default
+      streaming-service:
+        baseConfig: default

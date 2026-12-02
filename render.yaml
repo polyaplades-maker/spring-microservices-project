@@ -1,0 +1,172 @@
+services:
+  - type: web
+    name: music-api-gateway
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.gateway
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: USER_SERVICE_URL
+        fromService:
+          type: web
+          name: music-user-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CATALOG_SERVICE_URL
+        fromService:
+          type: web
+          name: music-catalog-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PLAYLIST_SERVICE_URL
+        fromService:
+          type: web
+          name: music-playlist-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: STREAMING_SERVICE_URL
+        fromService:
+          type: web
+          name: music-streaming-service
+          envVarKey: RENDER_EXTERNAL_URL
+
+  - type: web
+    name: music-user-service
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.users
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: music-platform-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: music-platform-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: music-platform-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: music-platform-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: music-platform-db
+          property: password
+
+  - type: web
+    name: music-catalog-service
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.catalog
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: music-platform-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: music-platform-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: music-platform-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: music-platform-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: music-platform-db
+          property: password
+
+  - type: web
+    name: music-playlist-service
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.playlists
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: CATALOG_SERVICE_URL
+        fromService:
+          type: web
+          name: music-catalog-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DB_HOST
+        fromDatabase:
+          name: music-platform-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: music-platform-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: music-platform-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: music-platform-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: music-platform-db
+          property: password
+
+  - type: web
+    name: music-streaming-service
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile.streaming
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: CATALOG_SERVICE_URL
+        fromService:
+          type: web
+          name: music-catalog-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: USER_SERVICE_URL
+        fromService:
+          type: web
+          name: music-user-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: DB_HOST
+        fromDatabase:
+          name: music-platform-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: music-platform-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: music-platform-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: music-platform-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: music-platform-db
+          property: password
+
+databases:
+  - name: music-platform-db
+    region: frankfurt
+    plan: free
+    databaseName: music_platform
+    user: music_user
