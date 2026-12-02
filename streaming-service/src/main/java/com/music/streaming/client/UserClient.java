@@ -5,10 +5,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.client.circuitbreaker.CircuitBreaker;
 import org.springframework.cloud.client.circuitbreaker.CircuitBreakerFactory;
-<<<<<<< HEAD
-=======
-import org.springframework.cloud.client.loadbalancer.LoadBalanced;
->>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -20,11 +16,7 @@ public class UserClient {
     private final RestClient restClient;
     private final CircuitBreaker circuitBreaker;
 
-<<<<<<< HEAD
     public UserClient(RestClient.Builder builder, CircuitBreakerFactory<?, ?> factory,
-=======
-    public UserClient(@LoadBalanced RestClient.Builder builder, CircuitBreakerFactory<?, ?> factory,
->>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
                       @Value("${clients.user-url}") String url) {
         this.restClient = builder.baseUrl(url).build();
         this.circuitBreaker = factory.create("user-service");

@@ -5,10 +5,6 @@ import io.github.resilience4j.timelimiter.TimeLimiterConfig;
 import org.springframework.cloud.circuitbreaker.resilience4j.Resilience4JCircuitBreakerFactory;
 import org.springframework.cloud.circuitbreaker.resilience4j.Resilience4JConfigBuilder;
 import org.springframework.cloud.client.circuitbreaker.Customizer;
-<<<<<<< HEAD
-=======
-import org.springframework.cloud.client.loadbalancer.LoadBalanced;
->>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -26,15 +22,6 @@ public class ClientConfig {
     }
 
     @Bean
-<<<<<<< HEAD
-=======
-    @LoadBalanced
-    public RestClient.Builder loadBalancedRestClientBuilder() {
-        return RestClient.builder();
-    }
-
-    @Bean
->>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
     public Customizer<Resilience4JCircuitBreakerFactory> circuitBreakerCustomizer() {
         return factory -> factory.configureDefault(id -> new Resilience4JConfigBuilder(id)
                 .circuitBreakerConfig(CircuitBreakerConfig.custom()
@@ -44,11 +31,7 @@ public class ClientConfig {
                         .waitDurationInOpenState(Duration.ofSeconds(15))
                         .permittedNumberOfCallsInHalfOpenState(2)
                         .build())
-<<<<<<< HEAD
                 .timeLimiterConfig(TimeLimiterConfig.custom().timeoutDuration(Duration.ofSeconds(100)).build())
-=======
-                .timeLimiterConfig(TimeLimiterConfig.custom().timeoutDuration(Duration.ofSeconds(3)).build())
->>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
                 .build());
     }
 }

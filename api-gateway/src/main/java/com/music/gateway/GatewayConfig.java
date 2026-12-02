@@ -23,11 +23,7 @@ public class GatewayConfig {
                         .waitDurationInOpenState(Duration.ofSeconds(15))
                         .permittedNumberOfCallsInHalfOpenState(2)
                         .build())
-<<<<<<< HEAD
                 .timeLimiterConfig(TimeLimiterConfig.custom().timeoutDuration(Duration.ofSeconds(120)).build())
-=======
-                .timeLimiterConfig(TimeLimiterConfig.custom().timeoutDuration(Duration.ofSeconds(10)).build())
->>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
                 .build());
     }
 }
