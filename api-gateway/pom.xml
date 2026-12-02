@@ -18,6 +18,17 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
+<<<<<<< HEAD
+=======
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+>>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
             <artifactId>spring-cloud-starter-circuitbreaker-reactor-resilience4j</artifactId>
         </dependency>
         <dependency>

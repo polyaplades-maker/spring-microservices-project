@@ -3,6 +3,11 @@ cd /d %~dp0
 
 call .\mvnw.cmd -q -DskipTests package || goto error
 
+<<<<<<< HEAD
+=======
+call :run config-server 8888
+call :run eureka-server 8761
+>>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
 call :run user-service 8091 nowait
 call :run catalog-service 8092 nowait
 call :run playlist-service 8093 nowait
@@ -21,6 +26,10 @@ call :ready stream/top
 
 echo.
 echo Site:    http://localhost:8090
+<<<<<<< HEAD
+=======
+echo Eureka:  http://localhost:8761
+>>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
 echo Swagger: http://localhost:8090/swagger-ui.html
 start "" http://localhost:8090
 pause

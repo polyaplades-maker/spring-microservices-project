@@ -3,6 +3,9 @@ logs/
 .idea
 *.iml
 .vscode/
+<<<<<<< HEAD
 *.log
 .env
 .env.*
+=======
+>>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b

@@ -18,6 +18,12 @@ public class OpenApiConfig {
                         .title("Playlist Service API")
                         .version("1.0")
                         .description("Плейлисты"))
+<<<<<<< HEAD
                 .servers(List.of(new Server().url("/").description("gateway")));
+=======
+                .servers(List.of(
+                        new Server().url("http://localhost:8090").description("gateway"),
+                        new Server().url("http://localhost:8093").description("напрямую")));
+>>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
     }
 }

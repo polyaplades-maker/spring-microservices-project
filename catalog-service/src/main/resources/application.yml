@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 server:
   port: ${PORT:8092}
 
@@ -29,3 +30,10 @@ springdoc:
     path: /swagger-ui.html
   api-docs:
     path: /v3/api-docs
+=======
+spring:
+  application:
+    name: catalog-service
+  config:
+    import: configserver:http://localhost:8888
+>>>>>>> 2a4c8cd55fcb2e3bd5640c810fc6604e39a46c2b
